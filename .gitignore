@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.DS_Store
+
+# PyCharm: keep only the shared run configurations
+.idea/*
+!.idea/runConfigurations/
