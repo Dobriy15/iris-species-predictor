@@ -1,30 +1,5 @@
-# Local Python environments (packages are installed inside the image)
-.venv/
-venv/
-env/
-
-# Python cache
-__pycache__/
-*.pyc
-*.pyo
-
-# Not needed to RUN the app (only the saved model is needed, not training/tests)
-train_model.py
-tests/
-*.pdf
-README.md
-requirements-dev.txt
-.github/
-
-# Git / IDE / OS files
-.git/
-.gitignore
-.idea/
-.vscode/
-.DS_Store
-
-# Docker files themselves
-Dockerfile
-.dockerignore
-
-# Kept on purpose (required at runtime): app/, model.joblib, requirements.txt
+*
+!app/
+!model.joblib
+!requirements.txt
+**/__pycache__

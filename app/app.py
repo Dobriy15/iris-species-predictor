@@ -2,31 +2,35 @@ import streamlit as st
 
 from predict import predict
 
-st.set_page_config(page_title="Iris Species Predictor", page_icon="🌸")
+MEASUREMENTS = {
+    "Sepal length (cm)": 5.1,
+    "Sepal width (cm)": 3.5,
+    "Petal length (cm)": 1.4,
+    "Petal width (cm)": 0.2,
+}
 
-st.title("Iris Species Predictor")
-st.write(
-    "This app predicts the **species of an iris flower** (Setosa, Versicolor "
-    "or Virginica) from four measurements, using the logistic regression "
-    "model trained in Delivery 1."
-)
-st.write("Enter the four measurements **in centimeters**, then click **Predict**.")
 
-sepal_length = st.number_input(
-    "Sepal length (cm)", min_value=0.0, max_value=10.0, value=5.1, step=0.1, format="%.1f"
-)
-sepal_width = st.number_input(
-    "Sepal width (cm)", min_value=0.0, max_value=10.0, value=3.5, step=0.1, format="%.1f"
-)
-petal_length = st.number_input(
-    "Petal length (cm)", min_value=0.0, max_value=10.0, value=1.4, step=0.1, format="%.1f"
-)
-petal_width = st.number_input(
-    "Petal width (cm)", min_value=0.0, max_value=10.0, value=0.2, step=0.1, format="%.1f"
-)
+def read_measurements() -> list[float]:
+    return [
+        st.number_input(label, min_value=0.0, max_value=10.0, value=default, step=0.1, format="%.1f")
+        for label, default in MEASUREMENTS.items()
+    ]
 
-if st.button("Predict", type="primary"):
-    features = [sepal_length, sepal_width, petal_length, petal_width]
-    species = predict(features)
-    st.success(f"Predicted species: **{species.capitalize()}**")
-    st.caption(f"Values sent to the model: {[features]}")
+
+def main() -> None:
+    st.set_page_config(page_title="Iris Species Predictor", page_icon="🌸")
+    st.title("Iris Species Predictor")
+    st.write(
+        "Predicts the species of an iris flower (Setosa, Versicolor or Virginica) "
+        "from four measurements in centimeters."
+    )
+
+    features = read_measurements()
+
+    if st.button("Predict", type="primary"):
+        species = predict(features)
+        st.success(f"Predicted species: **{species.capitalize()}**")
+
+
+if __name__ == "__main__":
+    main()

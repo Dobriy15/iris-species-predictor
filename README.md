@@ -10,19 +10,30 @@ Enter four flower measurements in centimeters, click **Predict**, and the app sh
 
 ```
 iris-species-predictor/
-├── .github/workflows/ci.yml   # CI: tests, Docker build, publish to GHCR
+├── .github/workflows/ci.yml
 ├── app/
-│   ├── app.py                 # Streamlit interface
-│   └── predict.py             # loads the model, defines predict(features)
+│   ├── app.py
+│   └── predict.py
 ├── tests/
-│   └── test_app.py            # tests for predict()
+│   └── test_app.py
 ├── Dockerfile
 ├── .dockerignore
-├── model.joblib               # trained model
-├── train_model.py             # training and evaluation script
-├── requirements.txt           # app dependencies (pinned)
-└── requirements-dev.txt       # app + test dependencies (pinned)
+├── model.joblib
+├── train_model.py
+├── pyproject.toml
+├── requirements.txt
+└── requirements-dev.txt
 ```
+
+| Path | Purpose |
+|---|---|
+| `app/predict.py` | Loads the trained model and returns the predicted species |
+| `app/app.py` | Streamlit interface |
+| `tests/test_app.py` | Tests for `predict()` |
+| `train_model.py` | Trains, evaluates and saves the model to `model.joblib` |
+| `.github/workflows/ci.yml` | Runs tests, builds the Docker image and publishes it to GHCR |
+| `requirements.txt` | Pinned runtime dependencies |
+| `requirements-dev.txt` | Runtime dependencies plus `pytest` |
 
 ## Model
 
