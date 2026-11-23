@@ -13,6 +13,8 @@ train_model.py
 tests/
 *.pdf
 README.md
+requirements-dev.txt
+.github/
 
 # Git / IDE / OS files
 .git/
