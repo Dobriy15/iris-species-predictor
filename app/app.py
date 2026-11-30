@@ -18,7 +18,7 @@ def read_measurements() -> list[float]:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Iris Species Predictor", page_icon="🌸")
+    st.set_page_config(page_title="Iris Species Changed", page_icon="🌸")
     st.title("Iris Species Predictor")
     st.write(
         "Predicts the species of an iris flower (Setosa, Versicolor or Virginica) "
