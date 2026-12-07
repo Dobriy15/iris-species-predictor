@@ -9,7 +9,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-COPY model.joblib .
 COPY app/ ./app/
 
 RUN useradd --create-home appuser

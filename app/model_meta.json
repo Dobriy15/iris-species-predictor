@@ -1,0 +1,27 @@
+{
+  "best_model": "Logistic Regression",
+  "version": "v1.0.0",
+  "mlflow_run_id": "3af5cd4caff748c5a0717c33d60ab578",
+  "selection_metric": "f1_macro",
+  "tie_breaker_metric": "roc_auc_ovr_macro",
+  "evaluation_split": "validation",
+  "metrics": {
+    "accuracy": 0.9333,
+    "f1_macro": 0.9333,
+    "precision_macro": 0.9333,
+    "recall_macro": 0.9333,
+    "roc_auc_ovr_macro": 0.9967
+  },
+  "test_metrics": {
+    "accuracy": 0.9333,
+    "f1_macro": 0.9327,
+    "precision_macro": 0.9444,
+    "recall_macro": 0.9333,
+    "roc_auc_ovr_macro": 0.9983
+  },
+  "registered_model": {
+    "name": "IrisModel",
+    "version": 2
+  },
+  "model_sha256": "8df0555d90eff6d514b17a306e10dc68c02ec58a5df02fd4f15b85a7f36caf47"
+}

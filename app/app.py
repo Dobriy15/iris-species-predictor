@@ -1,5 +1,6 @@
 import streamlit as st
 
+from metadata import MLFLOW_UI_URL, load_metadata
 from predict import predict
 
 MEASUREMENTS = {
@@ -17,6 +18,23 @@ def read_measurements() -> list[float]:
     ]
 
 
+def show_model_info() -> None:
+    metadata = load_metadata()
+    if metadata is None:
+        return
+
+    registered = metadata["registered_model"]
+    st.divider()
+    st.caption(
+        f"Version: **{metadata['version']}** · "
+        f"Best model: **{metadata['best_model']}** · "
+        f"Accuracy: **{metadata['metrics']['accuracy']:.3f}** "
+        f"({metadata['evaluation_split']}) · "
+        f"Registry: **{registered['name']} v{registered['version']}**"
+    )
+    st.caption(f"MLflow run: `{metadata['mlflow_run_id']}` · [Open MLflow UI]({MLFLOW_UI_URL})")
+
+
 def main() -> None:
     st.set_page_config(page_title="Iris Species Predictor", page_icon="🌸")
     st.title("Iris Species Predictor")
@@ -30,6 +48,8 @@ def main() -> None:
     if st.button("Predict", type="primary"):
         species = predict(features)
         st.success(f"Predicted species: **{species.capitalize()}**")
+
+    show_model_info()
 
 
 if __name__ == "__main__":
